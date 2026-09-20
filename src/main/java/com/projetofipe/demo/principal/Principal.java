@@ -9,6 +9,8 @@ import java.util.Locale;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+
+
 public class Principal {
 
     //Instanciando as classes importantes para utilização no código
@@ -30,6 +32,12 @@ public class Principal {
                     """);
             String veiculo = scan.nextLine().toLowerCase(Locale.ROOT);
             System.out.print("Você escolheu: " + veiculo);
+            String carros = "carros";
+            String caminhao = "caminhoes";
+            String motos = "motos";
+            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("car")) veiculo = carros;
+            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("cami")) veiculo = caminhao;
+            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("mot")) veiculo = motos;
 
             //Logica de escolher a marca
             var json = consumo.obterDados(endereco + veiculo + "/marcas");
@@ -55,6 +63,28 @@ public class Principal {
                 .map(Modelos::new)
                 .collect(Collectors.toList());
         modelo.forEach(System.out::println);
+
+        //Logica dos Anos/Nome especifico do carro
+
+            System.out.println("Digite o nome do carro (Ex: palio): ");
+            var nomeCarro = scan.nextLine().toLowerCase(Locale.ROOT);
+            List<Modelos> filtroCarros = dadosModelos.modelos().stream()
+                    .filter(m -> m.nomeModelo().toLowerCase(Locale.ROOT).contains(nomeCarro))
+                    .map(Modelos::new)
+                    .collect(Collectors.toList());
+
+            filtroCarros.forEach(System.out::println);
+
+            //Codigo especifico do carro
+        System.out.println("Digite o código do carro: ");
+            var codigoCarro = scan.nextInt();
+
+
+
+
+
+
+
 
 
 
