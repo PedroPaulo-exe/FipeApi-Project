@@ -1,4 +1,9 @@
 package com.projetofipe.demo.model;
 
-public class DadosAno {
+
+import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record DadosAno (@JsonAlias("codigo") String codigoAno){
 }

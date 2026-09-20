@@ -77,7 +77,20 @@ public class Principal {
 
             //Codigo especifico do carro
         System.out.println("Digite o código do carro: ");
-            var codigoCarro = scan.nextInt();
+        var codigoCarro = scan.nextInt();
+        var jsonPrecos = consumo.obterDados(endereco + veiculo + "/marcas/" + Scanmodelo + "/modelos/" + codigoCarro + "/anos");
+        List<DadosAno> dadosano = converte.obterLista(jsonPrecos, DadosAno.class);
+        dadosano.forEach(System.out::println);
+
+
+        final String veiculoAno = veiculo;
+        List<DadosValores> listaCarros = dadosano.stream()
+
+                .map(n -> {
+                 var jsonValor = consumo.obterDados(endereco + veiculoAno + "/marcas/" + Scanmodelo + "/modelos/" + codigoCarro + "/anos/" + n.codigoAno());
+                 return converte.obterDados(jsonValor, DadosValores.class);
+                }).collect(Collectors.toList());
+        listaCarros.forEach(System.out::println);
 
 
 
