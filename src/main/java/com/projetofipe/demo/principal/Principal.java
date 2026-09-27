@@ -30,14 +30,17 @@ public class Principal {
                     3 - Caminhão
                     Digite uma das opções para consultar
                     """);
-            String veiculo = scan.nextLine().toLowerCase(Locale.ROOT);
-            System.out.print("Você escolheu: " + veiculo);
-            String carros = "carros";
-            String caminhao = "caminhoes";
-            String motos = "motos";
-            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("car")) veiculo = carros;
-            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("cami")) veiculo = caminhao;
-            if (veiculo.trim().toLowerCase(Locale.ROOT).startsWith("mot")) veiculo = motos;
+            String veiculo = null;
+            while (true) {
+                    String entrada = scan.nextLine().trim().toLowerCase(Locale.ROOT);
+
+                    if (entrada.startsWith("car")){ veiculo = "carros"; break;}
+                    if (entrada.startsWith("cami")){ veiculo = "caminhao"; break;}
+                    if (entrada.startsWith("mot")){ veiculo = "motos"; break;}
+
+                    System.out.println("Por favor digite o nome (Carro, Moto, Caminhao...): ");
+            }
+            System.out.println("Você escolheu a opção: " + veiculo);
 
             //Logica de escolher a marca
             var json = consumo.obterDados(endereco + veiculo + "/marcas");
