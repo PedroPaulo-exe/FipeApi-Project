@@ -3,7 +3,6 @@ import com.projetofipe.demo.model.*;
 import com.projetofipe.demo.service.ConsumoApi;
 import com.projetofipe.demo.service.ConverterDados;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -94,20 +93,6 @@ public class Principal {
                  return converte.obterDados(jsonValor, DadosValores.class);
                 }).collect(Collectors.toList());
         listaCarros.forEach(System.out::println);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     }
 }

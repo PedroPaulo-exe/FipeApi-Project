@@ -126,7 +126,7 @@ Modelos disponíveis:
 
 ### Pré-requisitos
 
-* Java 17 ou superior
+* Java 25 ou superior
 * Maven
 * Acesso à internet
 

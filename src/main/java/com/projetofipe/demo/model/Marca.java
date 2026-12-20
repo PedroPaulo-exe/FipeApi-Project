@@ -1,8 +1,5 @@
 package com.projetofipe.demo.model;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-
 public class Marca {
     private Integer codigo;
     private String marca;
@@ -22,24 +19,6 @@ public class Marca {
         public void setMarca(String marca) {
             this.marca = marca;
         }
-//
-//    public Episodio(Integer numeroTemporada, DadosEpisodio dadosEpisodio) {
-//        this.temporada = numeroTemporada;
-//        this.titulo = dadosEpisodio.titulo();
-//        this.numeroEpisodio = dadosEpisodio.numero();
-//
-//        try {
-//            this.avaliacao = Double.valueOf(dadosEpisodio.avaliacao());
-//        } catch (NumberFormatException ex) {
-//            this.avaliacao = 0.0;
-//        }
-//
-//        try {
-//            this.dataLancamento = LocalDate.parse(dadosEpisodio.dataLancamento());
-//        } catch (DateTimeParseException ex) {
-//            this.dataLancamento = null;
-//        }
-//    }
         public Marca(DadosMarca dadosMarca) {
             this.marca = dadosMarca.marca();
             try {
