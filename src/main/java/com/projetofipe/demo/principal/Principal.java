@@ -26,19 +26,19 @@ public class Principal {
             System.out.print("""
                     ****OPÇÕES****
                     1 - Carro
-                    2- Moto
+                    2 - Moto
                     3 - Caminhão
-                    Digite uma das opções para consultar
+                    Digite o número ou o nome da opção:
                     """);
             String veiculo = null;
             while (true) {
                     String entrada = scan.nextLine().trim().toLowerCase(Locale.ROOT);
 
-                    if (entrada.startsWith("car")){ veiculo = "carros"; break;}
-                    if (entrada.startsWith("cami")){ veiculo = "caminhao"; break;}
-                    if (entrada.startsWith("mot")){ veiculo = "motos"; break;}
+                    if (entrada.equals("1") || entrada.startsWith("car")){ veiculo = "carros"; break;}
+                    if (entrada.equals("2") || entrada.startsWith("mot")){ veiculo = "motos"; break;}
+                    if (entrada.equals("3") || entrada.startsWith("cami")){ veiculo = "caminhoes"; break;}
 
-                    System.out.println("Por favor digite o nome (Carro, Moto, Caminhao...): ");
+                    System.out.println("Opção inválida. Digite 1, 2, 3 ou o nome (Carro, Moto, Caminhão): ");
             }
             System.out.println("Você escolheu a opção: " + veiculo);
 
