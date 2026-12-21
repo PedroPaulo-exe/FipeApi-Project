@@ -158,6 +158,24 @@ mvnw.cmd spring-boot:run
 
 Também é possível executar a aplicação diretamente através de uma IDE, como o IntelliJ IDEA.
 
+### Executando com Docker
+
+Não é necessário ter Java ou Maven instalados, apenas o [Docker](https://docs.docker.com/get-docker/).
+
+Construa a imagem:
+
+```bash
+docker build -t consulta-fipe .
+```
+
+Execute a aplicação:
+
+```bash
+docker run -it --rm consulta-fipe
+```
+
+O parâmetro `-it` é obrigatório: a aplicação é interativa e precisa ler o que é digitado no terminal.
+
 ## API utilizada
 
 O projeto utiliza a API pública da FIPE para obter os dados dos veículos.
