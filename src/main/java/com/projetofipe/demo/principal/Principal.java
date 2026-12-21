@@ -6,6 +6,7 @@ import com.projetofipe.demo.service.ConverterDados;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 
@@ -51,12 +52,10 @@ public class Principal {
             marcas.forEach(System.out::println);
 
             //Logica de escolher o modelo
-            System.out.printf("Escolha um modelo: ");
-            int Scanmodelo = scan.nextInt();
-            scan.nextLine();
+            int Scanmodelo = lerCodigo("Escolha o código da marca: ",
+                    marcas.stream().map(Marca::getCodigo).collect(Collectors.toSet()));
             System.out.println("Você escolheu: " + Scanmodelo);
 
-            //Tentativa de lógica falha
             var jsonModelo = consumo.obterDados(endereco + veiculo + "/marcas/" + Scanmodelo + "/modelos");
 
 
@@ -68,18 +67,23 @@ public class Principal {
 
         //Logica dos Anos/Nome especifico do carro
 
-            System.out.println("Digite o nome do carro (Ex: palio): ");
-            var nomeCarro = scan.nextLine().toLowerCase(Locale.ROOT);
-            List<Modelos> filtroCarros = dadosModelos.modelos().stream()
-                    .filter(m -> m.nomeModelo().toLowerCase(Locale.ROOT).contains(nomeCarro))
-                    .map(Modelos::new)
-                    .collect(Collectors.toList());
+            List<Modelos> filtroCarros;
+            while (true) {
+                System.out.println("Digite o nome do modelo (Ex: palio): ");
+                var nomeCarro = scan.nextLine().trim().toLowerCase(Locale.ROOT);
+                filtroCarros = dadosModelos.modelos().stream()
+                        .filter(m -> m.nomeModelo().toLowerCase(Locale.ROOT).contains(nomeCarro))
+                        .map(Modelos::new)
+                        .collect(Collectors.toList());
+                if (!filtroCarros.isEmpty()) break;
+                System.out.println("Nenhum modelo encontrado. Tente novamente.");
+            }
 
             filtroCarros.forEach(System.out::println);
 
             //Codigo especifico do carro
-        System.out.println("Digite o código do carro: ");
-        var codigoCarro = scan.nextInt();
+        var codigoCarro = lerCodigo("Digite o código do modelo: ",
+                filtroCarros.stream().map(Modelos::getCodigoModelo).collect(Collectors.toSet()));
         var jsonPrecos = consumo.obterDados(endereco + veiculo + "/marcas/" + Scanmodelo + "/modelos/" + codigoCarro + "/anos");
         List<DadosAno> dadosano = converte.obterLista(jsonPrecos, DadosAno.class);
         dadosano.forEach(System.out::println);
@@ -94,5 +98,18 @@ public class Principal {
                 }).collect(Collectors.toList());
         listaCarros.forEach(System.out::println);
 
+    }
+
+    private int lerCodigo(String mensagem, Set<Integer> validos) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scan.nextLine().trim();
+            try {
+                int codigo = Integer.parseInt(entrada);
+                if (validos.contains(codigo)) return codigo;
+            } catch (NumberFormatException ignored) {
+            }
+            System.out.println("Código inválido. Escolha um dos códigos listados.");
+        }
     }
 }
