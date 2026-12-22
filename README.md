@@ -49,6 +49,10 @@ docker run --rm -p 8080:8080 consulta-fipe
 
 Para o terminal: `docker run -it --rm consulta-fipe --fipe.console=true`
 
+Com token: `docker run --rm -p 8080:8080 -e FIPE_TOKEN=seu_token consulta-fipe`
+
+A imagem compila o front-end sozinha, então não precisa rodar o `npm` antes.
+
 ## Rotas
 
 `{tipo}` pode ser `cars`, `motorcycles` ou `trucks`.

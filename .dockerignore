@@ -4,3 +4,6 @@ target/
 *.iml
 .git/
 frontend/node_modules/
+frontend/dist/
+Dockerfile
+.dockerignore
