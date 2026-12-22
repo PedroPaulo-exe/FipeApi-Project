@@ -56,6 +56,7 @@ public class Principal {
                     marcas.stream().map(Marca::getCodigo).collect(Collectors.toSet()));
             System.out.println("Você escolheu: " + Scanmodelo);
 
+            //Tentativa de lógica falha
             var jsonModelo = consumo.obterDados(endereco + veiculo + "/marcas/" + Scanmodelo + "/modelos");
 
 
