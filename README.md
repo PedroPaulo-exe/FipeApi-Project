@@ -1,203 +1,59 @@
-# Consulta FIPE — Consulta de Veículos
+# Consulta FIPE
 
-Aplicação desenvolvida em **Java** para consulta de informações de veículos utilizando a API pública da **Tabela FIPE**.
+Projeto em Java com Spring Boot para consultar o preço de carros, motos e caminhões na Tabela FIPE.
 
-**Tema:** Consulta de veículos
-**Linguagem:** Java
-**API:** FIPE
-**Formato dos dados:** JSON
+Comecei como um programa de terminal para treinar consumo de API e conversão de JSON. Depois coloquei um site em TypeScript na frente, usando o próprio Spring como back-end.
 
-## Sobre o projeto
+## Como funciona
 
-O projeto permite consultar informações de veículos a partir dos dados disponibilizados pela API da Tabela FIPE.
+Você escolhe o tipo de veículo, a marca, o modelo e o ano, e o programa mostra o valor da tabela. No terminal ele lista os preços de todos os anos do modelo de uma vez.
 
-O usuário escolhe o tipo de veículo que deseja consultar, seleciona uma marca e, posteriormente, pode consultar os modelos disponíveis para aquela marca.
+Os dados vêm da API pública da FIPE (parallelum). O terminal usa a v1 e o site usa a v2.
 
-Atualmente, são considerados três tipos de veículos:
+## Tecnologias
 
-* Carros
-* Motos
-* Caminhões
+Java 25, Spring Boot, Jackson, Maven, TypeScript e three.js.
 
-O projeto foi desenvolvido com foco no estudo de **consumo de APIs, conversão de dados JSON e organização de uma aplicação Java**.
+## Pastas
 
-## Funcionamento
+- `src/main/java/.../principal`: menu do terminal
+- `src/main/java/.../controller`: rotas que o site chama
+- `src/main/java/.../service`: chamada HTTP e conversão do JSON
+- `src/main/java/.../model`: records e classes com os dados da API
+- `frontend`: o site
 
-O fluxo principal da aplicação é:
+## Rodando
 
-```text
-Tipo de veículo
-      ↓
-Lista de marcas
-      ↓
-Escolha da marca
-      ↓
-Lista de modelos
-      ↓
-Escolha do modelo
-      ↓
-Informações do veículo
-```
-
-Os dados são obtidos diretamente da API da FIPE durante a execução da aplicação.
-
-## Tecnologias utilizadas
-
-* Java
-* Spring Boot
-* Jackson
-* Maven
-* API FIPE
-* Records
-* Streams
-
-## Estrutura do projeto
-
-```text
-src/
-└── main/
-    └── java/
-        └── com/projetofipe/demo/
-            ├── model/
-            │   ├── DadosMarca.java
-            │   ├── DadosModelo.java
-            │   └── ...
-            │
-            ├── service/
-            │   ├── ConsumoApi.java
-            │   └── ConverterDados.java
-            │
-            └── principal/
-                └── Principal.java
-```
-
-### `principal`
-
-Contém a lógica de interação com o usuário e o fluxo das consultas.
-
-### `service`
-
-Responsável pelo consumo da API e pela conversão dos dados recebidos.
-
-### `model`
-
-Contém as estruturas utilizadas para representar os dados retornados pela API.
-
-## Exemplo de utilização
-
-Ao executar a aplicação, o usuário escolhe o tipo de veículo:
-
-```text
-**** OPÇÕES ****
-
-1 - Carro
-2 - Moto
-3 - Caminhão
-
-Digite uma das opções para consultar:
-```
-
-Após escolher o tipo de veículo, a aplicação consulta a API e apresenta as marcas disponíveis.
-
-```text
-Você escolheu: carro
-
-1 - Acura
-2 - Agrale
-3 - Alfa Romeo
-4 - Aston Martin
-...
-```
-
-O usuário então informa o código da marca para consultar os modelos disponíveis.
-
-```text
-Escolha um modelo: 59
-
-Modelos disponíveis:
-
-1 - Gol
-2 - Golf
-3 - Polo
-...
-```
-
-## Como executar
-
-### Pré-requisitos
-
-* Java 25 ou superior
-* Maven
-* Acesso à internet
-
-### Executando o projeto
-
-Clone o repositório:
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-```
-
-Entre na pasta do projeto:
-
-```bash
-cd <nome-do-projeto>
-```
-
-Execute a aplicação:
+Precisa do Java 25 e de internet.
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-No Windows:
+No Windows é `mvnw.cmd spring-boot:run`.
+
+O site abre em http://localhost:8080. Para usar o menu no terminal:
 
 ```bash
-mvnw.cmd spring-boot:run
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--fipe.console=true
 ```
 
-Também é possível executar a aplicação diretamente através de uma IDE, como o IntelliJ IDEA.
+Se tiver um token da API FIPE, coloque na variável de ambiente `FIPE_TOKEN`.
 
-### Executando com Docker
-
-Não é necessário ter Java ou Maven instalados, apenas o [Docker](https://docs.docker.com/get-docker/).
-
-Construa a imagem:
+### Com Docker
 
 ```bash
 docker build -t consulta-fipe .
+docker run --rm -p 8080:8080 consulta-fipe
 ```
 
-Execute a aplicação:
+Para o terminal: `docker run -it --rm consulta-fipe --fipe.console=true`
 
-```bash
-docker run -it --rm consulta-fipe
-```
+## Rotas
 
-O parâmetro `-it` é obrigatório: a aplicação é interativa e precisa ler o que é digitado no terminal.
+`{tipo}` pode ser `cars`, `motorcycles` ou `trucks`.
 
-## API utilizada
-
-O projeto utiliza a API pública da FIPE para obter os dados dos veículos.
-
-Endpoint base utilizado pela aplicação:
-
-```text
-https://parallelum.com.br/fipe/api/v1/
-```
-
-As consultas são realizadas de acordo com o tipo de veículo e os códigos selecionados pelo usuário.
-
-## Objetivos do projeto
-
-O projeto tem como objetivo praticar:
-
-* Consumo de APIs REST
-* Requisições HTTP
-* Manipulação de JSON
-* Conversão de JSON para objetos Java
-* Utilização de `record`
-* Utilização de Streams
-* Organização de responsabilidades em diferentes classes
-* Interação com o usuário através do terminal
-
+- `GET /api/{tipo}/brands`
+- `GET /api/{tipo}/brands/{marca}/models`
+- `GET /api/{tipo}/brands/{marca}/models/{modelo}/years`
+- `GET /api/{tipo}/brands/{marca}/models/{modelo}/years/{ano}`

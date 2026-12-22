@@ -3,3 +3,4 @@ target/
 .vscode/
 *.iml
 .git/
+frontend/node_modules/

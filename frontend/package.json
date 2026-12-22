@@ -1,12 +1,18 @@
 {
-  "name": "fipe-frontend",
+  "name": "consulta-fipe",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "tsc",
-    "watch": "tsc --watch"
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "start": "serve ."
   },
   "devDependencies": {
-    "typescript": "^5.0.0"
+    "@types/three": "^0.170.0",
+    "serve": "^14.2.4",
+    "three": "^0.170.0",
+    "typescript": "^5.7.2"
   }
 }

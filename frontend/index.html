@@ -1,20 +1,133 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Consulta FIPE</title>
+  <meta name="description" content="Consulte o preço médio de carros, motos e caminhões na Tabela FIPE." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-  <h1>Consulta FIPE</h1>
-  <label for="tipo">Tipo de veículo:</label>
-  <select id="tipo">
-    <option value="">Selecione</option>
-    <option value="carros">Carro</option>
-    <option value="motos">Moto</option>
-    <option value="caminhoes">Caminhão</option>
-  </select>
-  <div id="resultado"></div>
-  <script type="module" src="dist/main.js"></script>
+
+  <div class="announce">
+    <span>Tabela FIPE · preços médios de mercado</span>
+    <button type="button" class="announce__link" id="announceHelp">Como funciona</button>
+  </div>
+
+  <header class="topbar">
+    <nav class="tabs" role="tablist" aria-label="Tipo de veículo">
+      <button class="tab is-active" role="tab" aria-selected="true" data-type="cars">Carros</button>
+      <button class="tab" role="tab" aria-selected="false" data-type="motorcycles">Motos</button>
+      <button class="tab" role="tab" aria-selected="false" data-type="trucks">Caminhões</button>
+    </nav>
+
+    <a class="brand" href="./" aria-label="Início">Consulta FIPE</a>
+
+    <div class="topbar__actions">
+      <button class="text-btn theme-toggle" id="themeToggle" aria-label="Alternar tema claro/escuro">
+        <span class="theme-toggle__dot" aria-hidden="true"></span><span class="theme-toggle__label"></span>
+      </button>
+      <button class="text-btn" id="helpBtn">Ajuda</button>
+    </div>
+  </header>
+
+  <main class="layout">
+
+    <aside class="filters" aria-label="Filtros da consulta">
+      <p class="eyebrow filters__intro">Consulta</p>
+
+      <section class="step" id="stepBrand">
+        <h2 class="step__title"><span class="step__num">01</span> Marca</h2>
+        <div class="combo" data-combo="brand"></div>
+      </section>
+
+      <section class="step" id="stepModel">
+        <h2 class="step__title"><span class="step__num">02</span> Modelo</h2>
+        <div class="combo" data-combo="model"></div>
+      </section>
+
+      <section class="step" id="stepYear">
+        <h2 class="step__title"><span class="step__num">03</span> Ano</h2>
+        <div class="combo" data-combo="year"></div>
+      </section>
+
+      <div class="summary" id="summary" hidden>
+        <span id="summaryText"></span>
+      </div>
+    </aside>
+
+    <section class="result" aria-live="polite">
+      <div class="stage" id="stage">
+        <canvas id="viewer" aria-label="Modelo 3D do veículo. Arraste para girar."></canvas>
+        <div class="stage__hint">Arraste para girar</div>
+        <div class="stage__credit" id="stageCredit" hidden></div>
+        <div class="stage__loading" id="stageLoading"><span class="spinner"></span></div>
+      </div>
+
+      <div class="details">
+        <div class="details__main">
+          <p class="eyebrow" id="typeChip">Carro</p>
+          <h1 class="model-name" id="modelName">Escolha um veículo</h1>
+          <p class="model-sub" id="modelSub">Selecione marca, modelo e ano</p>
+
+          <p class="eyebrow price-label">Preço médio FIPE</p>
+          <p class="price" id="price">R$ -</p>
+
+          <dl class="facts">
+            <div class="fact"><dt>Combustível</dt><dd id="fuel">-</dd></div>
+            <div class="fact"><dt>Código FIPE</dt><dd id="fipeCode">-</dd></div>
+            <div class="fact"><dt>Mês de referência</dt><dd id="refMonth">-</dd></div>
+            <div class="fact"><dt>Ano do modelo</dt><dd id="modelYear">-</dd></div>
+          </dl>
+        </div>
+
+        <div class="details__chart">
+          <p class="eyebrow">Histórico</p>
+          <h3 class="chart-title">Valor por ano</h3>
+          <p class="chart-sub">Todos os anos deste modelo. Clique numa linha para ver os detalhes.</p>
+          <ol class="bars" id="bars">
+            <li class="bars__empty">Os valores aparecem depois que você escolher um modelo.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Consulta FIPE</span>
+    <span>Dados: Tabela FIPE via API Parallelum. Valores de referência.</span>
+  </footer>
+
+  <dialog class="modal" id="helpModal">
+    <form method="dialog">
+      <p class="eyebrow">Ajuda</p>
+      <h2>Como usar</h2>
+      <ol>
+        <li>Escolha o tipo de veículo no topo: carros, motos ou caminhões.</li>
+        <li>Selecione a marca, o modelo e o ano.</li>
+        <li>O preço médio aparece ao lado, junto com o valor de todos os anos do modelo.</li>
+        <li>Gire o modelo 3D arrastando com o mouse ou o dedo.</li>
+      </ol>
+      <p class="modal__note">Dados: Tabela FIPE via API pública da Parallelum. Os preços são médias de mercado e servem como referência.</p>
+      <p class="modal__note">Modelos 3D: carro "Car Concept" (Khronos Group, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, a partir de modelo CC0 de Unity Fan, comprimido); moto e caminhão de <a href="https://kenney.nl" target="_blank" rel="noopener">Kenney</a> (MIT e CC0).</p>
+      <button class="btn" value="close">Entendi</button>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script type="module" src="dist/app.js"></script>
 </body>
 </html>
